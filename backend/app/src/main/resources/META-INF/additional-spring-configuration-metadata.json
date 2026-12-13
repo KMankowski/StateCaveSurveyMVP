@@ -1,0 +1,7 @@
+{
+  "properties": [{
+    "name": "cognito.frontend-client-id",
+    "type": "java.lang.String",
+    "description": "The client ID of the React frontend, used by Cognito to identify different applications utilizing the same user pool"
+  }]
+}

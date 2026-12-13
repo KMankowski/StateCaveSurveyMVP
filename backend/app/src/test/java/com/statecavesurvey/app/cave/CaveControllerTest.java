@@ -1,26 +1,39 @@
 package com.statecavesurvey.app.cave;
 
 import static org.mockito.BDDMockito.given;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.statecavesurvey.app.config.SecurityConfig;
 import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(CaveController.class)
+@Import(SecurityConfig.class) /* our securityFilterChain is plugged into mockMvc */
 class CaveControllerTest {
 
   @Autowired private MockMvc mockMvc;
 
   @MockitoBean private CaveService caveService;
+
+  /* replace our actual jwtDecoder with a mock */
+  @MockitoBean private JwtDecoder jwtDecoder;
+
+  @Test
+  void getCavesWithoutTokenReturnsUnauthorized() throws Exception {
+    mockMvc.perform(get("/cave")).andExpect(status().isUnauthorized());
+  }
 
   @Test
   void getCavesUsesDefaultPagingAndReturnsPagedJson() throws Exception {
@@ -47,7 +60,7 @@ class CaveControllerTest {
         .willReturn(new PageImpl<>(caves, PageRequest.of(PAGE_NUMBER, PAGE_LIMIT), caves.size()));
 
     mockMvc
-        .perform(get("/cave"))
+        .perform(get("/cave").with(jwt()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.page.number").value(0))
         .andExpect(jsonPath("$.page.size").value(20))
