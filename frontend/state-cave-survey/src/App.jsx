@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 
+import { authMiddleware } from "./auth/authMiddleware";
 import RootLayoutPage from "./pages/RootLayoutPage";
 import CavesPage, { cavesLoader } from "./pages/CavesPage";
 import TripsPage from "./pages/TripsPage";
@@ -18,6 +19,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <RootLayoutPage />,
+    middleware: [authMiddleware],
     children: [
       {
         index: true,
