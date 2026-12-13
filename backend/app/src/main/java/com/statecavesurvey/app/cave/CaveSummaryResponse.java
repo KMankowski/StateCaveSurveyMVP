@@ -3,7 +3,6 @@ package com.statecavesurvey.app.cave;
 import java.time.Instant;
 
 record CaveSummaryResponse(
-    int id,
     String externalId,
     String name,
     String descriptionPreview,

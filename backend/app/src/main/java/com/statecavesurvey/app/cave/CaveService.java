@@ -26,7 +26,6 @@ class CaveService {
 
   private CaveSummaryResponse toSummary(Cave cave) {
     return new CaveSummaryResponse(
-        cave.getId(),
         cave.getExternalId(),
         cave.getName(),
         toPreview(cave.getDescription()),
