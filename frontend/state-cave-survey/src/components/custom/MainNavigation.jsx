@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import { useAuth } from "react-oidc-context";
 
 const NAV_ITEMS = [
   { to: "/caves", label: "Caves", icon: Layers },
@@ -19,8 +20,7 @@ const NAV_ITEMS = [
   { to: "/people", label: "People", icon: Users },
 ];
 
-// Placeholder data until there's a logged-in user
-const CURRENT_USER = { name: "Kevin Mankowski", initials: "KM" };
+// Placeholder data
 const NOTIFICATION_COUNT = 2;
 
 function NavItem({ to, label, icon: Icon }) {
@@ -39,6 +39,11 @@ function NavItem({ to, label, icon: Icon }) {
 }
 
 export default function MainNavigation({ className }) {
+  const { user } = useAuth();
+  const { given_name, family_name } = user?.profile ?? {};
+  const initials =
+    `${given_name.charAt(0)}${family_name.charAt(0)}`.toUpperCase();
+
   return (
     <div className={cn("flex h-16 items-center gap-6", className)}>
       <NavigationMenu>
@@ -74,11 +79,9 @@ export default function MainNavigation({ className }) {
           className="h-auto gap-2 rounded-full py-1 pr-3 pl-1"
         >
           <Avatar size="sm" className="size-7">
-            <AvatarFallback className="text-xs">
-              {CURRENT_USER.initials}
-            </AvatarFallback>
+            <AvatarFallback className="text-xs">{initials}</AvatarFallback>
           </Avatar>
-          {CURRENT_USER.name}
+          {given_name} {family_name}
         </Button>
       </div>
     </div>
