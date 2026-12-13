@@ -1,11 +1,13 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
+import { createBrowserRouter, RouterProvider } from "react-router";
 
 import { authMiddleware } from "./auth/authMiddleware";
+import { callbackLoader } from "./auth/callbackLoader";
 import RootLayoutPage from "./pages/RootLayoutPage";
 import CavesPage, { cavesLoader } from "./pages/CavesPage";
 import TripsPage from "./pages/TripsPage";
 import PeoplePage from "./pages/PeoplePage";
+import LandingPage from "./pages/LandingPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -18,13 +20,18 @@ const queryClient = new QueryClient({
 const router = createBrowserRouter([
   {
     path: "/",
+    element: <LandingPage />,
+  },
+  {
+    path: "auth/callback",
+    loader: callbackLoader,
+  },
+  {
     element: <RootLayoutPage />,
+    /* Why middleware instead of loader?
+       Needs to run BEFORE the child loaders (not in parallel) */
     middleware: [authMiddleware],
     children: [
-      {
-        index: true,
-        element: <Navigate to="/caves" replace />,
-      },
       {
         path: "caves",
         element: <CavesPage />,
