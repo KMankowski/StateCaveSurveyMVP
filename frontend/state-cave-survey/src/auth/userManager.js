@@ -5,5 +5,5 @@ export const userManager = new UserManager({
   client_id: "79hqghsi4vn9useobumchr2eml",
   redirect_uri: `${window.location.origin}/auth/callback`,
   response_type: "code",
-  scope: "email openid phone",
+  scope: "openid email profile",
 });
