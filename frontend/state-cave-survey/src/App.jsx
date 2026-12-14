@@ -35,7 +35,7 @@ const router = createBrowserRouter([
       {
         path: "caves",
         element: <CavesPage />,
-        loader: () => cavesLoader(queryClient),
+        loader: ({ request }) => cavesLoader(queryClient, request),
       },
       {
         path: "trips",

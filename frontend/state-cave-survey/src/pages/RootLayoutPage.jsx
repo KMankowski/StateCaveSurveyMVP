@@ -1,4 +1,4 @@
-import { Outlet } from "react-router";
+import { Outlet, ScrollRestoration } from "react-router";
 
 import MainNavigation from "../components/custom/MainNavigation";
 
@@ -14,6 +14,7 @@ export default function RootLayoutPage() {
       <main className={`${PAGE_WIDTH} py-8`}>
         <Outlet />
       </main>
+      <ScrollRestoration />
     </>
   );
 }
