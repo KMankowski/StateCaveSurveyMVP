@@ -5,9 +5,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.util.List;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.Formula;
 import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
@@ -28,7 +32,14 @@ class Cave {
   @Column(name = "description", nullable = false)
   private String description;
 
-  @Column(name = "is_open")
+  @Formula(
+      """
+      (CASE
+         WHEN EXISTS (SELECT 1 FROM entrance e WHERE e.cave_id = id AND e.is_open = TRUE) THEN TRUE
+         WHEN EXISTS (SELECT 1 FROM entrance e WHERE e.cave_id = id AND e.is_open IS NULL) THEN NULL
+         ELSE FALSE
+        END)
+      """)
   private Boolean isOpen;
 
   @Column(name = "horizontal_length_feet")
@@ -50,6 +61,10 @@ class Cave {
   @UpdateTimestamp
   @Column(name = "last_updated", nullable = false)
   private Instant lastUpdated;
+
+  @OneToMany
+  @JoinColumn(name = "cave_id", nullable = false)
+  private List<Entrance> entrances;
 
   Integer getId() {
     return id;
@@ -85,10 +100,6 @@ class Cave {
 
   Boolean getIsOpen() {
     return isOpen;
-  }
-
-  void setIsOpen(Boolean isOpen) {
-    this.isOpen = isOpen;
   }
 
   Integer getHorizontalLengthFeet() {
@@ -140,6 +151,5 @@ class Cave {
   }
 
   /* Hibernate proxies may extend this class? */
-  protected Cave() {
-  }
+  protected Cave() {}
 }
