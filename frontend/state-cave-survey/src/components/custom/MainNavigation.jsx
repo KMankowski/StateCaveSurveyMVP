@@ -1,9 +1,9 @@
 import { NavLink, useMatch } from "react-router";
-import { Bell, FileText, Layers, Users } from "lucide-react";
+import { FileText, Layers, Users } from "lucide-react";
+import { MarkGithubIcon } from "@primer/octicons-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -20,8 +20,7 @@ const NAV_ITEMS = [
   { to: "/people", label: "People", icon: Users },
 ];
 
-// Placeholder data
-const NOTIFICATION_COUNT = 2;
+const REPOSITORY_URL = "https://github.com/KMankowski/StateCaveSurveyMVP";
 
 function NavItem({ to, label, icon: Icon }) {
   return (
@@ -55,19 +54,18 @@ export default function MainNavigation({ className }) {
       </NavigationMenu>
 
       <div className="ml-auto flex items-center gap-4">
-        <Button
-          variant="outline"
-          size="icon-lg"
-          aria-label={`Notifications (${NOTIFICATION_COUNT} unread)`}
-          className="relative text-muted-foreground"
-        >
-          <Bell />
-          {NOTIFICATION_COUNT > 0 && (
-            <Badge className="absolute -top-2 -right-2 h-4 min-w-4 bg-emerald-500 px-1 text-[10px] text-emerald-950">
-              {NOTIFICATION_COUNT}
-            </Badge>
+        <a
+          href={REPOSITORY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View the project on GitHub (opens in a new tab)"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "icon-lg" }),
+            "text-muted-foreground",
           )}
-        </Button>
+        >
+          <MarkGithubIcon />
+        </a>
 
         <Separator
           orientation="vertical"
