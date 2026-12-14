@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.List;
@@ -64,6 +65,7 @@ class Cave {
 
   @OneToMany
   @JoinColumn(name = "cave_id", nullable = false)
+  @OrderBy("id")
   private List<Entrance> entrances;
 
   Integer getId() {
@@ -148,6 +150,10 @@ class Cave {
 
   void setLastUpdated(Instant lastUpdated) {
     this.lastUpdated = lastUpdated;
+  }
+
+  List<Entrance> getEntrances() {
+    return entrances;
   }
 
   /* Hibernate proxies may extend this class? */
