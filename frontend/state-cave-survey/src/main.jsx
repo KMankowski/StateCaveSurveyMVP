@@ -4,6 +4,7 @@ import "./index.css";
 import App from "./App.jsx";
 import { AuthProvider } from "react-oidc-context";
 import { userManager } from "./auth/userManager";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -13,7 +14,9 @@ createRoot(document.getElementById("root")).render(
         the "code" query parameter for a token, we will handle
         this ourself in React Router's top-level middleware */}
     <AuthProvider userManager={userManager} skipSigninCallback>
-      <App />
+      <TooltipProvider>
+        <App />
+      </TooltipProvider>
     </AuthProvider>
   </StrictMode>,
 );

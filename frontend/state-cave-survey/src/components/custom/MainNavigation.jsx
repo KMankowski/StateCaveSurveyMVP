@@ -11,6 +11,11 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
 import { Separator } from "@/components/ui/separator";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { useAuth } from "react-oidc-context";
 
@@ -54,18 +59,25 @@ export default function MainNavigation({ className }) {
       </NavigationMenu>
 
       <div className="ml-auto flex items-center gap-4">
-        <a
-          href={REPOSITORY_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="View the project on GitHub (opens in a new tab)"
-          className={cn(
-            buttonVariants({ variant: "outline", size: "icon-lg" }),
-            "text-muted-foreground",
-          )}
-        >
-          <MarkGithubIcon />
-        </a>
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <a
+                href={REPOSITORY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View the project on GitHub (opens in a new tab)"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "icon-lg" }),
+                  "text-muted-foreground",
+                )}
+              />
+            }
+          >
+            <MarkGithubIcon />
+          </TooltipTrigger>
+          <TooltipContent side="bottom">View source on GitHub</TooltipContent>
+        </Tooltip>
 
         <Separator
           orientation="vertical"
