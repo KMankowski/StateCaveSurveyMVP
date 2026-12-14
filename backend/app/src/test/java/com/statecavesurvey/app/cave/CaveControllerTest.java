@@ -43,7 +43,6 @@ class CaveControllerTest {
     Instant timestamp = Instant.parse("2026-11-10T12:00:00Z");
     CaveSummaryResponse cave =
         new CaveSummaryResponse(
-            1,
             "External Id",
             "Name",
             "Description preview",
@@ -67,7 +66,6 @@ class CaveControllerTest {
         .andExpect(jsonPath("$.page.totalElements").value(1))
         .andExpect(jsonPath("$.page.totalPages").value(1))
         .andExpect(jsonPath("$.content.length()").value(caves.size()))
-        .andExpect(jsonPath("$.content[0].id").value(cave.id()))
         .andExpect(jsonPath("$.content[0].externalId").value(cave.externalId()))
         .andExpect(jsonPath("$.content[0].name").value(cave.name()))
         .andExpect(jsonPath("$.content[0].descriptionPreview").value(cave.descriptionPreview()))
