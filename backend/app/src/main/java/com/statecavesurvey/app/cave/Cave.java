@@ -19,13 +19,13 @@ class Cave {
   @Column(name = "id")
   private Integer id;
 
-  @Column(name = "external_id")
+  @Column(name = "external_id", nullable = false)
   private String externalId;
 
-  @Column(name = "name")
+  @Column(name = "name", nullable = false)
   private String name;
 
-  @Column(name = "description")
+  @Column(name = "description", nullable = false)
   private String description;
 
   @Column(name = "is_open")
@@ -140,5 +140,6 @@ class Cave {
   }
 
   /* Hibernate proxies may extend this class? */
-  protected Cave() {}
+  protected Cave() {
+  }
 }
