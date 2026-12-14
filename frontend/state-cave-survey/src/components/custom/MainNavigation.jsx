@@ -41,7 +41,7 @@ export default function MainNavigation({ className }) {
   const { user } = useAuth();
   const { given_name, family_name } = user?.profile ?? {};
   const initials =
-    `${given_name.charAt(0)}${family_name.charAt(0)}`.toUpperCase();
+    `${given_name?.charAt(0) ?? ""}${family_name?.charAt(0) ?? ""}`.toUpperCase();
 
   return (
     <div className={cn("flex h-16 items-center gap-6", className)}>
