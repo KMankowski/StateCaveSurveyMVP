@@ -1,0 +1,18 @@
+services:
+  s3mock:
+    image: adobe/s3mock:5.2.3
+    ports:
+      - "9090:9090" # serves HTTP (real S3 serves HTTPS in stage and prod)
+    environment:
+      # Creates bucket on container start
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: cave-photos
+      # Sets region to us-east-2 to mirror stage and prod (currently unused)
+      COM_ADOBE_TESTING_S3MOCK_STORE_REGION: us-east-2
+      # Keep all s3 buckets in the persistent volume
+      COM_ADOBE_TESTING_S3MOCK_STORE_ROOT: /s3mockroot
+      COM_ADOBE_TESTING_S3MOCK_STORE_RETAIN_FILES_ON_EXIT: true
+    volumes:
+      - s3mockdata:/s3mockroot
+
+volumes:
+  s3mockdata:
