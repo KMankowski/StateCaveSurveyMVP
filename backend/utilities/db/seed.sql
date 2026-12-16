@@ -94,3 +94,11 @@ INSERT INTO entrance (
     ((SELECT id FROM cave WHERE external_id = 'SCS-0031'), ST_SRID(POINT(-86.321787, 34.694819), 4326), TRUE),
     ((SELECT id FROM cave WHERE external_id = 'SCS-0032'), ST_SRID(POINT(-86.084210, 34.843760), 4326), TRUE),
     ((SELECT id FROM cave WHERE external_id = 'SCS-0032'), ST_SRID(POINT(-86.104562, 34.821233), 4326), TRUE);
+
+-- s3_key is the object's path in the photos bucket
+INSERT INTO cave_photo (
+    cave_id,
+    s3_key
+) VALUES
+    ((SELECT id FROM cave WHERE external_id = 'SCS-0001'), 'mcbrides.jpeg'),
+    ((SELECT id FROM cave WHERE external_id = 'SCS-0001'), 'nita_he.jpeg');

@@ -42,3 +42,21 @@ CREATE TABLE IF NOT EXISTS entrance (
         FOREIGN KEY (cave_id) REFERENCES cave (id)
         ON DELETE CASCADE
 ) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS cave_photo (
+    id MEDIUMINT UNSIGNED
+        AUTO_INCREMENT
+        PRIMARY KEY,
+    cave_id SMALLINT UNSIGNED
+        NOT NULL,
+    s3_key VARCHAR(255)
+        NOT NULL
+        UNIQUE,
+    uploaded_at DATETIME
+        NOT NULL
+        DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_cave_photo_cave
+        FOREIGN KEY (cave_id) REFERENCES cave (id)
+        ON DELETE CASCADE
+) ENGINE = InnoDB;
