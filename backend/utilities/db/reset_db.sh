@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
+cd "$(dirname "$0")"
 
 mysql -u root -p <<EOF
 DROP DATABASE IF EXISTS state_cave_survey;
