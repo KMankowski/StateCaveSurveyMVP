@@ -68,6 +68,11 @@ class Cave {
   @OrderBy("id")
   private List<Entrance> entrances;
 
+  @OneToMany
+  @JoinColumn(name = "cave_id", nullable = false)
+  @OrderBy("id")
+  private List<CavePhoto> photos;
+
   Integer getId() {
     return id;
   }
@@ -154,6 +159,10 @@ class Cave {
 
   List<Entrance> getEntrances() {
     return entrances;
+  }
+
+  List<CavePhoto> getPhotos() {
+    return photos;
   }
 
   /* Hibernate proxies may extend this class? */
